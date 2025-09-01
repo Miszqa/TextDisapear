@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Write or Vanish</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; max-width: 600px; margin: auto; }
+        textarea { width: 100%; height: 300px; font-size: 16px; }
+        #timer { font-size: 24px; color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Write or Vanish</h1>
+    <form action="/save" method="post">
+        <textarea id="writingArea" name="text" placeholder="Start typing..."></textarea>
+        <div id="timer">Time left: 10</div>
+        <button type="submit">Save</button>
+    </form>
+
+    <script>
+        let timer;
+        let countdown = 10;
+        const writingArea = document.getElementById("writingArea");
+        const timerDisplay = document.getElementById("timer");
+
+        function resetTimer() {
+            clearInterval(timer);
+            countdown = 10;
+            timerDisplay.textContent = `Time left: ${countdown}`;
+            timer = setInterval(() => {
+                countdown--;
+                timerDisplay.textContent = `Time left: ${countdown}`;
+                if (countdown <= 0) {
+                    writingArea.value = "";
+                    clearInterval(timer);
+                    timerDisplay.textContent = "Text deleted!";
+                }
+            }, 1000);
+        }
+
+        writingArea.addEventListener("input", resetTimer);
+        resetTimer(); // Start timer on page load
+    </script>
+</body>
+</html>
